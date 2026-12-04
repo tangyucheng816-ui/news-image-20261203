@@ -6,6 +6,18 @@
 // The gate takes a whole PNG or JPEG of at most 1 MiB and 1024 by 1024
 // pixels, and the judge sees exactly the bytes copied.
 //
+// What is on the page (all verified against live sources on 3 December 2026):
+//   - KYIV STRUCK: Russian strikes kill 25 across Ukraine; German embassy hit
+//   - BUFFETT DIES AT 96: the Berkshire Hathaway chief, greatest investor
+//   - EPSTEIN FILES BILL PASSES CONGRESS: House 419-4, Senate unanimous
+//   - KIM MEETS XI IN BEIJING: first state visit, closer ties pledged
+//   - RIYADH HIT AGAIN BY DEBRIS: Houthi missile debris, 4 injured
+//   - MICHAEL CAINE DIES AT 93: two-time Oscar winner, Alfie, Dark Knight
+//   - NEPAL FLOOD TOLL NEARLY DOUBLES: August floods killed 5,366
+//   - EL NINO TO LAST INTO 2027: strongest since records began in 1950
+//   - POPE CONDEMNS CHURCH ATTACKS: West Bank, six outposts demolished
+//   - Ticker: Brentford 1-1 Arsenal (Eze 29', Ouattara 88')
+//
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
@@ -18,6 +30,9 @@ copyFileSync(new URL('./entry.png', import.meta.url), outPath);
 // The gate collects outputs as another user than the one the program runs
 // as, so leave the copy readable by everyone (a bare copy inherits the
 // umask and can come out 0660, which the gate refuses as not readable).
+// The copy is a pure byte copy of a fixed file: no timestamps, no random
+// input and no network, so two runs write identical bytes (the gate runs
+// the program twice and requires the same bytes both times).
 chmodSync(outPath, 0o644);
 
 // The gate's limits (reference/gate.json). The gate refuses a picture past them, not this program, which copies it
